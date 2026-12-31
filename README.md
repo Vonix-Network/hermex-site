@@ -143,13 +143,11 @@ files but tracked, because the origin serves them directly from this checkout.
 ## Cloudflare DNS
 
 - `hermex.vonix.network` CNAME → `1fd6d686-2d5d-4433-b9a2-ca857fbee13f.cfargotunnel.com` (proxied) — live.
-- `hermexagent.online` + `www.hermexagent.online`: ingress is already in
-  `~/.cloudflared/hermex.yml` and the origin answers with that Host header, but the
-  zone's DNS records do not exist yet (see CHANGELOG 2026-12-31) — the local
-  `cert.pem` API token is scoped to `vonix.network` only, so creating the two
-  proxied CNAMEs (same target as above) needs a token with Zone:DNS:Edit on
-  `hermexagent.online` (or a dashboard run). Until then the canonical URLs stay on
-  `hermex.vonix.network`.
+- `hermexagent.online` + `www.hermexagent.online`: **live since 2026-12-31 ~19:00 EST** — the owner
+  added both proxied CNAMEs (same target as above) in the Cloudflare dashboard; verified
+  externally (/, /release.json, /installer UA dispatch, /preview, www) and end-to-end
+  (`curl -fsSL https://hermexagent.online/installer | sh` → Hermex v1.1.2-p3-rs). Ingress in
+  `~/.cloudflared/hermex.yml` and origin `Host:` handling were prepared earlier the same day.
 
 ## Manual checks
 

@@ -54,6 +54,18 @@
   why `cloudflared tunnel route dns` **cannot** provision `hermexagent.online`
   from this box at all — a cert/token scoped to that zone is required.
 
+- **DNS resolved (owner, ~19:00 EST):** owner added both proxied CNAMEs in the
+  Cloudflare dashboard — `hermexagent.online` (apex) and `www` →
+  `1fd6d686-2d5d-4433-b9a2-ca857fbee13f.cfargotunnel.com`, proxied ON, exactly as
+  documented above. External verification passed: DNS resolves to Cloudflare edge
+  (`104.21.55.230` / `172.67.174.38`); `https://hermexagent.online/`,
+  `/release.json`, `/preview`, `/installer/windows`, `/installer/linux` all 200;
+  UA dispatch correct (`#Requires -Version 5.1` for PowerShell UA, `#!/bin/sh` for
+  curl); `www.hermexagent.online/` 200; served `release.json` tag `v1.1.2-p3-rs`
+  matches GitHub latest. End-to-end: `curl -fsSL https://hermexagent.online/installer | sh`
+  in a throwaway HOME installs and runs `Hermex v1.1.2-p3-rs (2026.9.24) · stable ·
+  upstream Hermes Agent 4f19896848cf`. Site is live on the canonical domain.
+
 ## 2026-12-31 — Installer links, version fallbacks, and copy updated to v1.1.2-p3-rs
 
 - Verified actual latest GitHub release on `Vonix-Network/Hermex`: **`v1.1.2-p3-rs`**
