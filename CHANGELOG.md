@@ -1,5 +1,35 @@
 # Hermex site changelog
 
+## 2026-12-31 (evening) — GitHub Pages deployment prepared for hermexagent.online (blocked on repo plan/visibility)
+
+- **Prepared:** `.github/workflows/pages.yml` deploys an allowlisted static
+  artifact to GitHub Pages on push, every 30 minutes, and on manual dispatch:
+  `index.html`, `favicon.svg`, `og.png`, `release.json` (refreshed in-workflow
+  by `scripts/update-release.py`, committed copy kept on failure),
+  `installer/install.ps1`, `installer/install.sh`, `preview/`, plus `CNAME`
+  (`hermexagent.online`) and `.nojekyll`. `server.py`, `scripts/`, `README.md`
+  and this changelog are never published.
+- **Blocked:** enabling Pages via the API returned 422 "Your current plan does
+  not support GitHub Pages for this repository" — this repo is private and the
+  account plan does not include Pages for private repositories. Unblock by
+  making `Vonix-Network/hermex-site` public, upgrading the plan, or moving the
+  allowlisted site files to a public repo; then enable Pages with source
+  "GitHub Actions" (Settings → Pages) and set the custom domain
+  `hermexagent.online`.
+- **DNS cutover (Cloudflare, only after Pages is enabled):** replace the apex
+  and `www` tunnel CNAMEs with GitHub Pages records, DNS-only (grey cloud)
+  until the Pages certificate issues: apex `A` → `185.199.108.153`,
+  `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; apex `AAAA` →
+  `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+  `2606:50c0:8003::153`; `www` `CNAME` → `vonix-network.github.io`.
+- **Installer caveat:** GitHub Pages cannot do the UA dispatch `server.py`
+  does at bare `/installer` (and `/installer/windows|linux|macos`). The
+  scripts stay reachable at `/installer/install.ps1` and
+  `/installer/install.sh`, and the canonical one-command route remains
+  `https://hermex.vonix.network/installer` on the tunnel origin until a
+  Cloudflare redirect rule for `hermexagent.online/installer*` → that route
+  is added. Do not cut DNS over before deciding that redirect.
+
 ## 2026-12-31 (later) — Website backend hosted on pop-os, site put under git, hermexagent.online DNS routed as far as access allows
 
 - **Hosting audit / move:** the Hermex website backend is confirmed hosted on this

@@ -1,0 +1,45 @@
+name: Deploy Hermex site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Keep /release.json fresh without the pop-os updater timer.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh release.json (keep committed copy on failure)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-release.py
+      - name: Stage allowlisted static files only
+        run: |
+          mkdir -p _site/installer _site/preview
+          cp index.html favicon.svg og.png release.json CNAME .nojekyll _site/
+          cp installer/install.ps1 installer/install.sh _site/installer/
+          cp preview/index.html preview/og.png _site/preview/
+          # server.py, scripts/, README.md and CHANGELOG.md are never published.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
