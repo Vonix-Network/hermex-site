@@ -149,20 +149,18 @@ files but tracked, because the origin serves them directly from this checkout.
   (`curl -fsSL https://hermexagent.online/installer | sh` → Hermex v1.1.2-p3-rs). Ingress in
   `~/.cloudflared/hermex.yml` and origin `Host:` handling were prepared earlier the same day.
 
-## GitHub Pages (prepared, not yet live)
+## GitHub Pages
 
-`.github/workflows/pages.yml` deploys an allowlisted static artifact
-(`index.html`, `favicon.svg`, `og.png`, refreshed `release.json`,
-`installer/install.ps1`, `installer/install.sh`, `preview/`, `CNAME`,
-`.nojekyll`) to GitHub Pages for `hermexagent.online`. Enabling Pages is
-currently blocked: this repo is private and the account plan returned
-422 "Your current plan does not support GitHub Pages for this repository".
-Make the repo public (or upgrade / use a public site repo), enable Pages
-with source "GitHub Actions", then cut Cloudflare DNS over per CHANGELOG.md
-(apex A/AAAA to GitHub Pages, `www` CNAME to `vonix-network.github.io`,
-DNS-only until the certificate issues). Bare `/installer` UA dispatch
-cannot run on Pages; keep `https://hermex.vonix.network/installer` canonical
-or add a Cloudflare redirect rule before cutover.
+This repo is public and `.github/workflows/pages.yml` deploys an allowlisted
+static artifact (`index.html`, `favicon.svg`, `og.png`, refreshed
+`release.json`, `installer/install.ps1`, `installer/install.sh`, `preview/`,
+`CNAME`, `.nojekyll`) to GitHub Pages for `hermexagent.online`, with
+`enablement: true` so the workflow enables Pages (source "GitHub Actions")
+itself. Cloudflare DNS cutover per CHANGELOG.md (apex A/AAAA to GitHub
+Pages, `www` CNAME to `vonix-network.github.io`, DNS-only/grey cloud until
+the certificate issues). Bare `/installer` UA dispatch cannot run on Pages;
+keep `https://hermex.vonix.network/installer` canonical or add a Cloudflare
+redirect rule.
 
 ## Manual checks
 

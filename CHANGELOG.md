@@ -1,5 +1,24 @@
 # Hermex site changelog
 
+## 2026-12-31 (night) — Repo public, GitHub Pages enablement via Actions
+
+- **Unblocked:** `Vonix-Network/hermex-site` is now public, so GitHub Pages
+  is available on the current plan.
+- **Workflow:** `.github/workflows/pages.yml` now passes `enablement: true`
+  to `actions/configure-pages@v5`, so the workflow itself enables Pages with
+  source "GitHub Actions" on its next run; the published artifact still
+  carries `CNAME` (`hermexagent.online`) for the custom domain.
+- **DNS cutover (Cloudflare, grey cloud / DNS-only until the Pages
+  certificate issues):** apex `A` → `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153`; apex `AAAA` → `2606:50c0:8000::153`,
+  `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
+  `www` `CNAME` → `vonix-network.github.io`. Replace the tunnel CNAMEs only
+  once the Pages deployment is green.
+- **Installer caveat unchanged:** Pages serves `/installer/install.ps1` and
+  `/installer/install.sh`; bare `/installer` UA dispatch stays on
+  `https://hermex.vonix.network/installer` until a Cloudflare redirect rule
+  is added.
+
 ## 2026-12-31 (evening) — GitHub Pages deployment prepared for hermexagent.online (blocked on repo plan/visibility)
 
 - **Prepared:** `.github/workflows/pages.yml` deploys an allowlisted static
