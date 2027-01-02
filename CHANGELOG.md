@@ -1,5 +1,26 @@
 # Hermex site changelog
 
+## 2027-01-02 — Static fallbacks synced to v1.1.2-p4-rs; release.json follows the upstream pin
+
+- **index.html static fallbacks** updated from `v1.1.2-p3-rs` to `v1.1.2-p4-rs` (15 refs:
+  JSON-LD, download links, asset chips, `HERMEX_INSTALL_VERSION` example) with the p4 asset
+  sizes (24.7 MB Linux tarball, 33.6 MB Windows zip) and release date `1 Jan 2027`; the
+  pinned-upstream labels now read `v1.1.1` (matching `parity/UPSTREAM-PIN.json` commit
+  `4f19896`) instead of the release-tag-derived `v1.1.2`; stale CLI coverage copy
+  (`38 of 65`/`27 of 65`) replaced with the current 65/65 families (64 pin + `mail` from
+  upstream v1.1.3); CI ledger line moved to p4.
+- **scripts/update-release.py** now takes `upstream_version`/`upstream_tag` from the pinned
+  `parity/UPSTREAM-PIN.json` (`v1.1.1`) rather than parsing them out of the Hermex release
+  tag; `release.json` regenerated (`v1.1.2-p4-rs`, upstream `v1.1.1` `4f19896`, 7 assets).
+  This fixes the handoff mismatch (`release.json` claimed upstream 1.1.2 while the pin was
+  v1.1.1).
+- **Live verification:** `https://hermex.vonix.network/` now serves the p4 fallbacks and
+  p4 `release.json`; `/installer` returns the Linux sh bootstrap (`curl -fsSL
+  https://hermex.vonix.network/installer | sh`) to curl/Linux UAs and the PowerShell
+  bootstrap (`irm https://hermex.vonix.network/installer | iex`) to Windows/PowerShell UAs;
+  `hermex-site.service` and `cloudflared-hermex.service` remain active on this host
+  (`192.168.0.78`).
+
 ## 2026-12-31 (night) — Repo public, GitHub Pages enablement via Actions
 
 - **Unblocked:** `Vonix-Network/hermex-site` is now public, so GitHub Pages

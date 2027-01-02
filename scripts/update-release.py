@@ -68,14 +68,22 @@ def build_payload(rel: dict, prev: dict | None) -> dict:
         raise ValueError(f"unrecognised release tag: {tag!r}")
 
     commit = ""
+    upstream_version = parsed["upstream_version"]
+    upstream_tag = parsed["upstream_tag"]
     try:
         pin = fetch_json(PIN_URL)
         if isinstance(pin, dict):
             commit = str(pin.get("commit") or "")
+            pin_tag = str(pin.get("tag") or "").strip()
+            if pin_tag:
+                upstream_tag = pin_tag if pin_tag.startswith("v") else f"v{pin_tag}"
+                upstream_version = upstream_tag.lstrip("v")
     except Exception as exc:  # pin refresh must not block the release update
-        log(f"upstream pin fetch failed ({exc}); keeping previous commit")
+        log(f"upstream pin fetch failed ({exc}); keeping previous pin")
         if isinstance(prev, dict):
             commit = str(prev.get("upstream_commit") or "")
+            upstream_version = str(prev.get("upstream_version") or upstream_version)
+            upstream_tag = str(prev.get("upstream_tag") or upstream_tag)
 
     assets = []
     for a in rel.get("assets") or []:
@@ -99,8 +107,8 @@ def build_payload(rel: dict, prev: dict | None) -> dict:
         "published_at": published,
         "prerelease": bool(rel.get("prerelease", False)),
         "draft": bool(rel.get("draft", False)),
-        "upstream_version": parsed["upstream_version"],
-        "upstream_tag": parsed["upstream_tag"],
+        "upstream_version": upstream_version,
+        "upstream_tag": upstream_tag,
         "upstream_commit": commit,
         "upstream_commit_short": commit[:7],
         "patch": parsed["patch"],
